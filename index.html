@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strapi — Clone</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- swiper -->
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css"/>
+    <script src="https://unpkg.com/swiper@8/swiper-bundle.min" ></script>
+
+    
+    <Style>
+  .swiper {
+    width: 98%;
+    height: 98%;
+    
+  }
+
+  .swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+  }
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    margin-left:auto;
+    margin-right: auto;
+  }
+
+</style>
+
+  </head>
+
+
+  <body class="bg-body text-body">
+    <!-- Decorative background -->
+    <div class="bg-orb position-fixed top-0 start-0 translate-middle d-none d-lg-block" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2 position-fixed top-0 end-0 translate-middle-x d-none d-lg-block" aria-hidden="true"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top border-bottom glassy shadow-sm"
+      style="background: linear-gradient(90deg, #4945FF 0%, #AC56F5 100%); color: #fff;">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#" style="color: #fff; font-size: 1.5em;">
+          <span class="brand-dot" style="width: 14px; height: 14px; background: #fff; border-radius: 50%; display: inline-block;"></span>
+          <span>Strapi<span class="text-gradient" style="background: linear-gradient(90deg, #fff 40%, #FFD700 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Clone</span></span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          style="color: #fff; border-color: #fff;"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#features" style="color: #fff;">Features</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#api" style="color: #fff;">API</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#showcase" style="color: #fff;">Showcase</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#pricing" style="color: #fff;">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link fw-semibold px-3" href="#faq" style="color: #fff;">FAQ</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 ms-lg-3">
+            <button id="themeToggle" class="btn btn-light rounded-pill px-3 shadow-sm" style="color: #4945FF; font-weight: 600;">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+              <span class="ms-1 d-none d-sm-inline">Dark</span>
+            </button>
+            <a class="btn btn-gradient rounded-pill px-3 shadow-sm" style="background: linear-gradient(90deg, #FFD700 0%, #AC56F5 100%); color: #4945FF; font-weight: 600;" href="#get-started">
+              <i class="bi bi-rocket-takeoff me-1"></i> Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+      <!--   -->
+    <header class="position-relative overflow-hidden my-background-element" 
+      style="background: linear-gradient(135deg, #F6F6FF 60%, #e3e3fa 100%);
+             transition: background 0.5s;">
+      
+    </header>
+    <div class="container py-5 py-lg-6" style="color: #292875;">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <span class="badge rounded-pill mb-3 reveal delay-1" style="background: #AC56F5; color: #fff; font-size: 1.1em; letter-spacing: 0.05em;">
+              🚀 Open-source Headless CMS
+            </span>
+            <h1 class="display-4 fw-extrabold lh-tight mb-3 gradient-title reveal" style="color: #292875; background: linear-gradient(90deg, #4945FF 40%, #AC56F5 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+              Build Content APIs <span style="color:#AC56F5;">Faster</span> & Smarter
+            </h1>
+            <p class="lead text-secondary mb-4 reveal delay-1" style="font-size: 1.25em;">
+              <span style="color:#4945FF; font-weight:600;">Strapi Clone</span> brings you a modern, flexible CMS experience.<br>
+              <span style="color:#AC56F5;">Responsive</span> layouts, <span style="color:#457B9D;">dark/light mode</span>, and <span style="color:#292875;">animated micro-interactions</span>—all powered by Bootstrap.
+            </p>
+            <ul class="list-unstyled mb-4 reveal delay-2" style="font-size:1.1em;">
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> Type-safe content modeling</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> REST & GraphQL APIs</li>
+              <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i> Themeable, accessible UI</li>
+            </ul>
+            <div class="d-flex flex-wrap gap-2 reveal delay-3">
+              <a href="#get-started" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                <i class="bi bi-rocket-takeoff me-1"></i> Start Building
+              </a>
+              <a href="#api" class="btn btn-outline-secondary btn-lg rounded-pill px-4 shadow-sm">
+                <i class="bi bi-code-slash me-1"></i> Explore the API
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-card shadow-lg rounded-4 p-3 p-md-4 floaty reveal" style="background: linear-gradient(120deg, #fff 80%, #B9CFDB 100%); border: 2px solid #AC56F5;">
+              <div class="ratio ratio-16x9 rounded-3 overflow-hidden mb-3 bg-gradient-subtle position-relative">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" alt="CMS Dashboard" class="w-100 h-100 object-fit-cover" style="opacity:0.7;">
+                
+              </div>
+              <pre class="code mb-0 rounded-3" style="background:#F6F6FF; color:#292875; font-size:1em;"><code>// Example content type
+    type Article = {
+      id: number
+      title: string
+      slug: string
+      body: string
+      publishedAt: string
+    }
+
+    // Fetch from your content API
+    fetch('/api/articles')
+      .then(res => res.json())
+      .then(console.log)</code></pre>
+            </div>
+          </div>
+        </div>
+    
+      </div>
+      <!-- Decorative wave SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" preserveAspectRatio="none" style="display:block;">
+        <defs>
+          <linearGradient id="waveGradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#251E38"/>
+            <stop offset="100%" stop-color="#457B9D"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#waveGradient1)" d="M0,96L60,85.3C120,75,240,53,360,53.3C480,53,600,75,720,85.3C840,96,960,96,1080,85.3C1200,75,1320,53,1380,42.7L1440,32L1440,0L0,0Z"></path>
+      </svg>
+    </header>
+    
+    
+
+    <!-- TRUST BAR -->
+    <section class=" border-bottom">
+      <div class="container">
+        <div class="row align-items-center g-3 text-lg-start">
+          
+          
+          <!-- <div class="col-lg-3"><p ></p></div> -->
+          <div class="col-lg-12">
+            <div class="col-lg-12 mb-0 fw-semibold text-uppercase" style="text-align: center;color: #292875;" ><h3 >Trusted by teams</h3></div>
+            <div class="logos d-flex flex-wrap justify-content-center justify-content-lg-between gap-4">
+
+              <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="assests/sw-1.webp" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-2.jpg" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-3.png" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-4.webp" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-5.svg" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-6.png" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-7.png" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-2.jpg" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-5.svg" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-4.webp" alt=""></div>
+      <div class="swiper-slide"><img src="assests/sw-6.png" alt=""></div>
+      
+    </div>
+
+  </div>            
+    </div> 
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section style="background-color: #F6F6FF; padding-top: 20px; margin-bottom: 50px;" class=" py-6" id="features">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-9"></div>
+          <h2 class="fw-bold mb-3 reveal" style="color: #292875; font-size: 2.5rem; letter-spacing: -1px;">
+            <span style="background: linear-gradient(90deg, #4945FF 40%, #AC56F5 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            Everything you need
+            </span>
+            <br>
+            <span style="color:#AC56F5;">to model, manage & deliver content</span>
+          </h2>
+          <p class="lead text-secondary reveal delay-1" style="font-size: 1.3em;">
+            Built with Bootstrap rows, cols, and containers for a clean, maintainable layout.
+          </p>
+        </div>
+        <div class="row g-4">
+          <!-- Feature item -->
+          <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 p-4 rounded-4 reveal shadow-lg border-0" style="background: #fff;">
+            <div class="icon-wrap mb-3 d-flex justify-content-center align-items-center" style="height:60px;">
+            <i class="bi bi-diagram-3" style="font-size:2.5rem; color: #4945FF; background: #e3e3fa; border-radius: 50%; padding: 12px;"></i>
+            </div>
+            <h5 class="fw-semibold mb-2" style="color: #292875;">Content Modeling</h5>
+            <p class="text-secondary mb-0">Create rich types and relations. Customize fields to fit your data structures.</p>
+            <ul class="list-unstyled mt-2 small">
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Dynamic fields</li>
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Nested relations</li>
+            </ul>
+          </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 p-4 rounded-4 reveal delay-1 shadow-lg border-0" style="background: #fff;">
+            <div class="icon-wrap mb-3 d-flex justify-content-center align-items-center" style="height:60px;">
+            <i class="bi bi-lock" style="font-size:2.5rem; color: #4945FF; background: #e3e3fa; border-radius: 50%; padding: 12px;"></i>
+            </div>
+            <h5 class="fw-semibold mb-2" style="color: #292875;">Auth & Permissions</h5>
+            <p class="text-secondary mb-0">Roles, permissions, and secure token-based access for your content API.</p>
+            <ul class="list-unstyled mt-2 small">
+            <li><i class="bi bi-check2 me-1 text-primary"></i> OAuth & JWT support</li>
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Granular access control</li>
+            </ul>
+          </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 p-4 rounded-4 reveal delay-2 shadow-lg border-0" style="background: #fff;">
+            <div class="icon-wrap mb-3 d-flex justify-content-center align-items-center" style="height:60px;">
+            <i class="bi bi-rocket" style="font-size:2.5rem; color: #4945FF; background: #e3e3fa; border-radius: 50%; padding: 12px;"></i>
+            </div>
+            <h5 class="fw-semibold mb-2" style="color: #292875;">API-First</h5>
+            <p class="text-secondary mb-0">REST & GraphQL ready. Pull your content wherever you need it.</p>
+            <ul class="list-unstyled mt-2 small">
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Auto-generated docs</li>
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Real-time updates</li>
+            </ul>
+          </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 p-4 rounded-4 reveal shadow-lg border-0" style="background: #fff;">
+            <div class="icon-wrap mb-3 d-flex justify-content-center align-items-center" style="height:60px;">
+            <i class="bi bi-palette2" style="font-size:2.5rem; color: #4945FF; background: #e3e3fa; border-radius: 50%; padding: 12px;"></i>
+            </div>
+            <h5 class="fw-semibold mb-2" style="color: #292875;">Extensible UI</h5>
+            <p class="text-secondary mb-0">Themeable components, dark/light mode, and a11y-friendly patterns.</p>
+            <ul class="list-unstyled mt-2 small">
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Custom themes</li>
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Accessibility built-in</li>
+            </ul>
+          </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 p-4 rounded-4 reveal delay-1 shadow-lg border-0" style="background: #fff;">
+            <div class="icon-wrap mb-3 d-flex justify-content-center align-items-center" style="height:60px;">
+            <i class="bi bi-speedometer2" style="font-size:2.5rem; color: #4945FF; background: #e3e3fa; border-radius: 50%; padding: 12px;"></i>
+            </div>
+            <h5 class="fw-semibold mb-2" style="color: #292875;">Performance</h5>
+            <p class="text-secondary mb-0">Optimized styles and minimal JS for snappy interactions.</p>
+            <ul class="list-unstyled mt-2 small">
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Lazy loading</li>
+            <li><i class="bi bi-check2 me-1 text-primary"></i> CDN ready</li>
+            </ul>
+          </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 p-4 rounded-4 reveal delay-2 shadow-lg border-0" style="background: #fff;">
+            <div class="icon-wrap mb-3 d-flex justify-content-center align-items-center" style="height:60px;">
+            <i class="bi bi-gear" style="font-size:2.5rem; color: #4945FF; background: #e3e3fa; border-radius: 50%; padding: 12px;"></i>
+            </div>
+            <h5 class="fw-semibold mb-2" style="color: #292875;">Plugin-Friendly</h5>
+            <p class="text-secondary mb-0">Add features without rewriting your core application.</p>
+            <ul class="list-unstyled mt-2 small">
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Easy plugin API</li>
+            <li><i class="bi bi-check2 me-1 text-primary"></i> Community extensions</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+        <!-- New: Feature Highlights Row -->
+        <div class="row mt-5">
+          <div class="col-lg-4 text-center reveal">
+          <div class="p-4 rounded-4 shadow-sm" style="background: #e3e3fa;">
+            <i class="bi bi-cloud-arrow-down" style="font-size:2rem; color:#4945FF;"></i>
+            <h6 class="fw-bold mt-2" style="color:#292875;">Easy Deployment</h6>
+            <p class="small text-secondary mb-0">Deploy anywhere: Vercel, Netlify, or your own server.</p>
+          </div>
+          </div>
+          <div class="col-lg-4 text-center reveal delay-1">
+          <div class="p-4 rounded-4 shadow-sm" style="background: #e3e3fa;">
+            <i class="bi bi-image" style="font-size:2rem; color:#4945FF;"></i>
+            <h6 class="fw-bold mt-2" style="color:#292875;">Media Management</h6>
+            <p class="small text-secondary mb-0">Upload, organize, and serve images and files with ease.</p>
+          </div>
+          </div>
+          <div class="col-lg-4 text-center reveal delay-2">
+          <div class="p-4 rounded-4 shadow-sm" style="background: #e3e3fa;">
+            <i class="bi bi-globe2" style="font-size:2rem; color:#4945FF;"></i>
+            <h6 class="fw-bold mt-2" style="color:#292875;">Localization</h6>
+            <p class="small text-secondary mb-0">Multi-language support for global audiences.</p>
+          </div>
+          </div>
+        </div>
+        <div class="row mt-5">
+          <div class="col text-center">
+          <a href="#get-started" class="btn btn-gradient rounded-pill px-5 py-3 fw-bold shadow-sm" style="background: linear-gradient(90deg, #4945FF 40%, #AC56F5 100%); color: #fff; font-size: 1.2em;">
+            <i class="bi bi-rocket-takeoff me-2"></i> Get Started Now
+          </a>
+          <p class="mt-3 text-secondary small">
+            <i class="bi bi-info-circle"></i> All features are open-source and customizable. <a href="#faq" class="text-decoration-underline">Learn more</a>
+          </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API PREVIEW -->
+    <section style="background: linear-gradient(135deg, #F6F6FF 70%, #e3e3fa 100%); padding-top: 40px; margin-bottom: 60px;" id="api" class="py-6 border-top border-bottom">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="rounded-4 shadow-lg p-4 bg-gradient-subtle reveal" style="background: linear-gradient(120deg, #B9CFDB 80%, #AC56F5 100%); border: 2px solid #4945FF;">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <i class="bi bi-code-slash" style="font-size:2.2rem; color:#4945FF;"></i>
+                <h3 class="fw-bold mb-0" style="color: #292875;">Simple, powerful API</h3>
+              </div>
+              <p class="text-secondary mb-4 fs-5">Fetch, filter, and paginate your content with REST or GraphQL. Secure, scalable, and developer-friendly.</p>
+              <pre class="code mb-3 rounded-3" style="background:#F6F6FF; color:#292875; font-size:1em;"><code>GET /api/articles?populate=*&pagination[page]=1&pagination[pageSize]=10
+
+    HTTP/1.1 200 OK
+    Content-Type: application/json
+    {
+      "data": [{ "id": 1, "attributes": { "title": "Hello World" } }],
+      "meta": { "pagination": { "page": 1, "pageSize": 10 } }
+    }</code></pre>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <a href="#" class="btn btn-primary rounded-pill px-4"><i class="bi bi-rocket-takeoff me-1"></i> Try REST</a>
+                <a href="#" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-graph-up-arrow me-1"></i> Try GraphQL</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <ul class="list-unstyled fs-5 d-grid gap-3 reveal" style="color: #292875;">
+              <li class="d-flex gap-3 align-items-center"><i class="bi bi-check2-circle fs-4 text-primary"></i> Type-safe content structures</li>
+              <li class="d-flex gap-3 align-items-center"><i class="bi bi-check2-circle fs-4 text-success"></i> File & media handling</li>
+              <li class="d-flex gap-3 align-items-center"><i class="bi bi-check2-circle fs-4 text-info"></i> Localization & i18n</li>
+              <li class="d-flex gap-3 align-items-center"><i class="bi bi-check2-circle fs-4 text-warning"></i> Webhooks & lifecycle events</li>
+              <li class="d-flex gap-3 align-items-center"><i class="bi bi-check2-circle fs-4 text-danger"></i> Role-based permissions</li>
+              <li class="d-flex gap-3 align-items-center"><i class="bi bi-check2-circle fs-4 text-secondary"></i> Auto-generated API docs</li>
+            </ul>
+            <div class="mt-4 p-4 rounded-4 shadow-sm" style="background: #e3e3fa;">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-lightning-charge fs-3 text-gradient"></i>
+                <span class="fw-bold" style="color:#4945FF;">Instant Preview</span>
+              </div>
+              <p class="small text-secondary mb-0">Test endpoints live, inspect responses, and integrate with your favorite frontend frameworks.</p>
+            </div>
+            <div class="mt-3 p-4 rounded-4 shadow-sm" style="background: #F6F6FF;">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-shield-lock fs-3 text-gradient"></i>
+                <span class="fw-bold" style="color:#AC56F5;">Secure by Design</span>
+              </div>
+              <p class="small text-secondary mb-0">OAuth, JWT, and granular access controls keep your data safe and private.</p>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-5">
+          <div class="col text-center">
+            <a href="#" class="btn btn-gradient rounded-pill px-5 py-3 fw-bold shadow-sm" style="background: linear-gradient(90deg, #4945FF 40%, #AC56F5 100%); color: #fff; font-size: 1.2em;">
+              <i class="bi bi-code-slash me-2"></i> Read API Docs
+            </a>
+            <p class="mt-3 text-secondary small">
+              <i class="bi bi-info-circle"></i> Fully documented, open-source endpoints. <a href="#faq" class="text-decoration-underline">Learn more</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE / GALLERY -->
+    <section id="showcase" class="py-6" style="background: linear-gradient(135deg, #F6F6FF 60%, #e3e3fa 100%);">
+      <div class="container" style="padding: 50px;">
+      <div class="row justify-content-between align-items-end mb-4">
+      <div class="col-md-8">
+      <h3 class="fw-bold mb-1 reveal" style="color: #292875;">
+        <i class="bi bi-stars me-2" style="color:#AC56F5;"></i>
+        Made with Strapi-like content APIs
+      </h3>
+      <p class="lead text-secondary reveal delay-1">
+        Explore real-world projects powered by flexible, API-first content management.
+      </p>
+      </div>
+      <div class="col-md-4 text-md-end">
+      <a href="#get-started" class="btn btn-outline-primary rounded-pill reveal delay-2">
+        <i class="bi bi-upload me-1"></i> Submit your project
+      </a>
+      </div>
+      </div>
+
+      <div class="row g-4">
+      <!-- Showcase Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4 reveal">
+      <div class="card showcase-tile shadow-lg border-0 rounded-4 h-100 overflow-hidden">
+        <div class="ratio ratio-4x3 position-relative">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" alt="Tech Blog Platform" class="w-100 h-100 object-fit-cover rounded-top-4">
+      
+        </div>
+        <div class="card-body" style="background: #fff;">
+        <h5 class="card-title mb-1" style="color: #292875;">
+        <i class="bi bi-journal-code me-1"></i> Tech Blog Platform
+        </h5>
+        <p class="card-text small text-secondary">
+        Dynamic articles, author profiles, and instant search—all powered by a headless CMS.
+        </p>
+        <div class="d-flex gap-2 mt-2">
+        <span class="badge bg-info text-dark">Blog</span>
+        <span class="badge bg-secondary">API</span>
+        </div>
+        </div>
+      </div>
+      </div>
+      <!-- Showcase Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4 reveal delay-1">
+      <div class="card showcase-tile shadow-lg border-0 rounded-4 h-100 overflow-hidden">
+        <div class="ratio ratio-4x3">
+        <img src="https://images.unsplash.com/photo-1515165562835-cf7747b6b3c5?auto=format&fit=crop&w=600&q=80" alt="E-commerce Catalog" class="w-100 h-100 object-fit-cover rounded-top-4">
+        </div>
+        <div class="card-body" style="background: #fff;">
+        <h5 class="card-title mb-1" style="color: #292875;">
+        <i class="bi bi-bag-check me-1"></i> E-commerce Catalog
+        </h5>
+        <p class="card-text small text-secondary">
+        Manage products, images, and categories with RESTful endpoints and easy updates.
+        </p>
+        <div class="d-flex gap-2 mt-2">
+        <span class="badge bg-warning text-dark">Shop</span>
+        <span class="badge bg-primary">REST</span>
+        </div>
+        </div>
+      </div>
+      </div>
+      <!-- Showcase Card 3 -->
+      <div class="col-12 col-md-6 col-lg-4 reveal delay-2">
+      <div class="card showcase-tile shadow-lg border-0 rounded-4 h-100 overflow-hidden">
+        <div class="ratio ratio-4x3">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Portfolio Gallery" class="w-100 h-100 object-fit-cover rounded-top-4">
+        </div>
+        <div class="card-body" style="background: #fff;">
+        <h5 class="card-title mb-1" style="color: #292875;">
+        <i class="bi bi-images me-1"></i> Portfolio Gallery
+        </h5>
+        <p class="card-text small text-secondary">
+        Showcase creative work with media uploads, tags, and custom layouts.
+        </p>
+        <div class="d-flex gap-2 mt-2">
+        <span class="badge bg-danger">Portfolio</span>
+        <span class="badge bg-info text-dark">Media</span>
+        </div>
+        </div>
+      </div>
+      </div>
+      <!-- Showcase Card 4 -->
+      <div class="col-12 col-md-6 col-lg-4 reveal">
+      <div class="card showcase-tile shadow-lg border-0 rounded-4 h-100 overflow-hidden">
+        <div class="ratio ratio-4x3">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" alt="Event Listing App" class="w-100 h-100 object-fit-cover rounded-top-4">
+        </div>
+        <div class="card-body" style="background: #fff;">
+        <h5 class="card-title mb-1" style="color: #292875;">
+        <i class="bi bi-calendar-event me-1"></i> Event Listing App
+        </h5>
+        <p class="card-text small text-secondary">
+        Publish events, manage RSVPs, and automate notifications using webhooks.
+        </p>
+        <div class="d-flex gap-2 mt-2">
+        <span class="badge bg-primary">Events</span>
+        <span class="badge bg-warning text-dark">Webhooks</span>
+        </div>
+        </div>
+      </div>
+      </div>
+      <!-- Showcase Card 5 -->
+      <div class="col-12 col-md-6 col-lg-4 reveal delay-1">
+      <div class="card showcase-tile shadow-lg border-0 rounded-4 h-100 overflow-hidden">
+        <div class="ratio ratio-4x3">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Multi-language News Site" class="w-100 h-100 object-fit-cover rounded-top-4">
+        </div>
+        <div class="card-body" style="background: #fff;">
+        <h5 class="card-title mb-1" style="color: #292875;">
+        <i class="bi bi-translate me-1"></i> Multi-language News Site
+        </h5>
+        <p class="card-text small text-secondary">
+        Deliver global content with localization, translations, and region-based feeds.
+        </p>
+        <div class="d-flex gap-2 mt-2">
+        <span class="badge bg-success">News</span>
+        <span class="badge bg-secondary">i18n</span>
+        </div>
+        </div>
+      </div>
+      </div>
+      <!-- Showcase Card 6 -->
+      <div class="col-12 col-md-6 col-lg-4 reveal delay-2">
+      <div class="card showcase-tile shadow-lg border-0 rounded-4 h-100 overflow-hidden">
+        <div class="ratio ratio-4x3">
+        <img src="https://images.unsplash.com/photo-1465101178521-c1a4c8a0a8b7?auto=format&fit=crop&w=600&q=80" alt="Startup Landing Page" class="w-100 h-100 object-fit-cover rounded-top-4">
+        </div>
+        <div class="card-body" style="background: #fff;">
+        <h5 class="card-title mb-1" style="color: #292875;">
+        <i class="bi bi-lightning-charge me-1"></i> Startup Landing Page
+        </h5>
+        <p class="card-text small text-secondary">
+        Rapidly iterate content, testimonials, and CTAs with a flexible API backend.
+        </p>
+        <div class="d-flex gap-2 mt-2">
+        <span class="badge bg-info text-dark">Landing</span>
+        <span class="badge bg-success">API</span>
+        </div>
+        </div>
+      </div>
+      </div>
+      </div>
+
+      <!-- Call to Action Banner -->
+      <div class="row mt-5">
+      <div class="col text-center">
+      <div class="alert alert-primary rounded-pill d-inline-flex align-items-center gap-2 px-4 py-2 shadow-sm">
+        <i class="bi bi-lightbulb"></i>
+        Want to see your project here? <a href="#get-started" class="ms-2 fw-semibold text-decoration-underline">Submit now</a>
+      </div>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section style="margin-top: 30px; background-color: #F6F6FF;" id="pricing" class="py-6 border-top">
+      <div style="padding: 50px;" class="container">
+      <div class="row text-center mb-5">
+        <div class="col">
+        <h3 class="fw-bold reveal" style="color: #292875;">Pricing Plans</h3>
+        <p class="reveal delay-1" style="color: #AC56F5;">Choose the plan that fits your team.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+        <div class="pricing-card h-100 p-4 rounded-4 text-center reveal">
+          <h6 class="text-uppercase text-secondary">Community</h6>
+          <div class="display-6 fw-bold my-2" style="color: #292875;">Free</div>
+          <p class="text-secondary">Open-source, self-hosted.</p>
+          <ul class="list-unstyled small text-start d-grid gap-2">
+          <li><i class="bi bi-check2 me-1"></i> Core features</li>
+          <li><i class="bi bi-check2 me-1"></i> Unlimited content types</li>
+          <li><i class="bi bi-check2 me-1"></i> Community support</li>
+          </ul>
+          <a href="#get-started" class="btn btn-outline-primary rounded-pill mt-2">Download</a>
+        </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+        <div class="pricing-card h-100 p-4 rounded-4 text-center highlight reveal delay-1 border border-primary">
+          <h6 class="text-uppercase text-secondary">Pro <span class="badge bg-primary ms-1">Popular</span></h6>
+          <div class="display-6 fw-bold my-2" style="color: #292875;">$29<span style="font-size:0.7em;">/mo</span></div>
+          <p class="text-secondary">Best for individuals & startups.</p>
+          <ul class="list-unstyled small text-start d-grid gap-2">
+          <li><i class="bi bi-check2 me-1"></i> Role-based permissions</li>
+          <li><i class="bi bi-check2 me-1"></i> Webhooks</li>
+          <li><i class="bi bi-check2 me-1"></i> Basic SLA</li>
+          <li><i class="bi bi-check2 me-1"></i> Email support</li>
+          </ul>
+          <a href="#get-started" class="btn btn-primary rounded-pill mt-2">Buy Pro</a>
+        </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+        <div class="pricing-card h-100 p-4 rounded-4 text-center reveal delay-2">
+          <h6 class="text-uppercase text-secondary">Enterprise</h6>
+          <div class="display-6 fw-bold my-2" style="color: #292875;">Custom</div>
+          <p class="text-secondary">Security, scale & support.</p>
+          <ul class="list-unstyled small text-start d-grid gap-2">
+          <li><i class="bi bi-check2 me-1"></i> Advanced SSO</li>
+          <li><i class="bi bi-check2 me-1"></i> Dedicated support</li>
+          <li><i class="bi bi-check2 me-1"></i> Custom contracts</li>
+          <li><i class="bi bi-check2 me-1"></i> Onboarding & training</li>
+          </ul>
+          <a href="#get-started" class="btn btn-outline-primary rounded-pill mt-2">Contact Sales</a>
+        </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col text-center">
+        <p class="small text-secondary">
+          <i class="bi bi-info-circle"></i> All plans include unlimited users and projects. <a href="#faq" class="text-decoration-underline">See FAQ</a>
+        </p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="padding: 50px;" id="faq" class="py-6 border-top border-bottom">
+      <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+        <h3 class="fw-bold mb-4 text-center reveal" style="color: #292875;">Frequently Asked Questions</h3>
+        <div class="accordion" id="faqAcc">
+          <div class="accordion-item reveal">
+          <h2 class="accordion-header" id="q1">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+            Is this the official Strapi website?
+            </button>
+          </h2>
+          <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+            No, this is a frontend-only educational clone inspired by strapi.io, built for learning Bootstrap layout patterns.
+            </div>
+          </div>
+          </div>
+          <div class="accordion-item reveal delay-1">
+          <h2 class="accordion-header" id="q2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+            Does it include a backend?
+            </button>
+          </h2>
+          <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+            No, this project is static HTML, CSS, and JS with Bootstrap. There is no server-side logic.
+            </div>
+          </div>
+          </div>
+          <div class="accordion-item reveal delay-2">
+          <h2 class="accordion-header" id="q3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+            Can I customize the theme?
+            </button>
+          </h2>
+          <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+            Yes, you can modify colors, spacing, and animations in <code>styles.css</code>. Use the navbar toggle to switch between dark and light mode.
+            </div>
+          </div>
+          </div>
+          <div class="accordion-item reveal delay-3">
+          <h2 class="accordion-header" id="q4">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">
+            Is this open-source?
+            </button>
+          </h2>
+          <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+            Yes, you are free to use, modify, and share this code for educational or personal projects.
+            </div>
+          </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 40px 0; background-color: #F6F6FF;" id="get-started" class="py-6 border-top border-bottom">
+      <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+        <h3 class="fw-bold mb-3 reveal" style="color: #292875;">Start Your Content Journey Today</h3>
+        <p class="lead text-secondary mb-3 reveal delay-1">
+          Launch modern, content-driven applications with ease. Connect your API, customize your models, and deliver rich experiences in record time.
+        </p>
+        <ul class="list-unstyled mb-3 reveal delay-2" style="font-size:1.1em;">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i> Quick setup with intuitive UI</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Flexible content types and relations</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i> REST & GraphQL endpoints out of the box</li>
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-warning me-2"></i> Built-in dark/light theme switcher</li>
+        </ul>
+        <p class="small text-secondary reveal delay-3">
+          <i class="bi bi-info-circle"></i> No backend required—just start building and customize as you grow.
+        </p>
+        </div>
+        <div class="col-lg-4 text-lg-end d-flex flex-column align-items-lg-end gap-3 reveal delay-2">
+        <a class="btn btn-primary btn-lg rounded-pill px-4 mb-2" href="#">Read the Docs</a>
+        <a class="btn btn-outline-secondary btn-lg rounded-pill px-4" href="#features">
+          <i class="bi bi-lightning-charge me-1"></i> Explore Features
+        </a>
+        <a class="btn btn-gradient rounded-pill px-4" style="background: linear-gradient(90deg, #4945FF 40%, #AC56F5 100%); color: #fff;" href="#pricing">
+          <i class="bi bi-rocket-takeoff me-1"></i> View Pricing
+        </a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5 border-top bg-light">
+      <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 mb-2" href="#">
+          <span class="brand-dot"></span>
+          <span>Strapi<span class="text-gradient">Clone</span></span>
+        </a>
+        <p class="text-secondary mb-2">Open-source inspired UI. Built with Bootstrap 5.</p>
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-github"></i> GitHub</a>
+          <a href="#" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="bi bi-twitter-x"></i> Twitter</a>
+        </div>
+        </div>
+        <div class="col-6 col-lg-2">
+        <h6 class="fw-semibold">Product</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="#features" class="link-secondary">Features</a></li>
+          <li><a href="#pricing" class="link-secondary">Pricing</a></li>
+          <li><a href="#faq" class="link-secondary">FAQ</a></li>
+          <li><a href="#showcase" class="link-secondary">Showcase</a></li>
+        </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+        <h6 class="fw-semibold">Developers</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="#api" class="link-secondary">API</a></li>
+          <li><a href="#" class="link-secondary">Guides</a></li>
+          <li><a href="#" class="link-secondary">Changelog</a></li>
+          <li><a href="#" class="link-secondary">Docs</a></li>
+        </ul>
+        </div>
+        <div class="col-lg-4">
+        <h6 class="fw-semibold">Subscribe</h6>
+        <form class="d-flex gap-2">
+          <input class="form-control" type="email" placeholder="you@domain.com" />
+          <button class="btn btn-primary" type="button">Join</button>
+        </form>
+        <small class="text-secondary d-block mt-2">Get updates and news. No spam.</small>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top small text-secondary">
+        <span>© <span id="year"></span> Strapi </span>
+        <div class="d-flex gap-3">
+        <a href="#" class="link-secondary"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="link-secondary"><i class="bi bi-github"></i></a>
+        <a href="#" class="link-secondary"><i class="bi bi-discord"></i></a>
+        </div>
+      </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS (no jQuery needed) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Theme + animations -->
+    <script>
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Theme Toggle with persistence
+      const documentRoot = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const storedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      function applyTheme(theme) {
+        documentRoot.setAttribute('data-bs-theme', theme);
+        const icon = theme === 'dark' ? 'bi-sun' : 'bi-moon-stars';
+        const text = theme === 'dark' ? 'Light' : 'Dark';
+        themeToggle.innerHTML = `<i class="bi ${icon}" aria-hidden="true"></i> <span class="ms-1 d-none d-sm-inline">${text}</span>`;
+        // Update body classes for Bootstrap background/text
+        document.body.classList.toggle('bg-body', theme === 'light');
+        document.body.classList.toggle('text-body', theme === 'light');
+        document.body.classList.toggle('bg-dark', theme === 'dark');
+        document.body.classList.toggle('text-light', theme === 'dark');
+      }
+
+      // Ensure theme is applied after DOM is ready
+      document.addEventListener('DOMContentLoaded', function() {
+        applyTheme(storedTheme || (prefersDark ? 'dark' : 'light'));
+      });
+
+      themeToggle.addEventListener('click', () => {
+        const current = documentRoot.getAttribute('data-bs-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+
+      // Reveal on scroll animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<!-- Initialize Swiper -->
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    loop: true,
+    clientInformations: true,
+    slidesPerView: 5,
+    spaceBetween: 30,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    autoplay: {
+    delay: 5000,
+  },
+  });
+</script>
